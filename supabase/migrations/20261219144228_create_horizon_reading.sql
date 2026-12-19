@@ -1,10 +1,8 @@
 -- Reading board (Side Quest). One row = the book chosen to fill one prompt on
 -- one year's board. The prompts themselves live in src/readingBoard.js.
 --
--- NOT YET APPLIED LIVE as of 2026-12-19: written under /lithotripsy high, which
--- queues anything touching the production database for Taylor. When it is
--- applied through the Supabase MCP, rename this file to the version
--- list_migrations reports so file and live state cannot diverge.
+-- Applied live 2026-12-19 on Taylor's go-ahead. This filename is the version
+-- list_migrations reports.
 
 create table public.horizon_reading (
   id uuid primary key default gen_random_uuid(),

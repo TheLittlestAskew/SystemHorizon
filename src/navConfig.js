@@ -16,7 +16,7 @@ export const navGroups = [
   { id: 'projects', label: 'Projects', items: ['Projects', 'Flow', 'Pulse'] },
   { id: 'career', label: 'Career', items: ['Career'], direct: true },
   { id: 'system', label: 'System', items: ['Mirrors', 'Archive'] },
-  { id: 'sidequests', label: 'Side Quests', items: ['Swift', 'War Room', 'Travel'], tier: 'side', defaultOpen: false },
+  { id: 'sidequests', label: 'Side Quests', items: ['Swift', 'War Room', 'Travel', 'Reading'], tier: 'side', defaultOpen: false },
 ]
 
 // Groups that start expanded. Direct links have no toggle so they are never in

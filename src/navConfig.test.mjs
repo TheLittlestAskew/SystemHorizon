@@ -9,7 +9,7 @@ import { navGroups, navUtilityItems, defaultOpenNavGroups } from './navConfig.js
 
 // Every view App.jsx can route to from the sidebar. ProjectDetail is reached by
 // clicking a project inside Projects, not from the nav, so it is not listed.
-const EVERY_VIEW = ['Horizon', 'Projects', 'Flow', 'Pulse', 'Calendar', 'Career', 'Mirrors', 'Archive', 'Swift', 'Travel', 'War Room']
+const EVERY_VIEW = ['Horizon', 'Projects', 'Flow', 'Pulse', 'Calendar', 'Career', 'Mirrors', 'Archive', 'Swift', 'Travel', 'War Room', 'Reading']
 
 function readingOrder() {
   return [...navUtilityItems, ...navGroups.flatMap((group) => group.items)]
@@ -31,7 +31,8 @@ test('group contents match the locked IA', () => {
   assert.equal(byLabel.Projects.indexOf('Pulse'), 2)
   assert.deepEqual(byLabel.Career, ['Career'])
   assert.deepEqual(byLabel.System, ['Mirrors', 'Archive'])
-  assert.deepEqual(byLabel['Side Quests'], ['Swift', 'War Room', 'Travel'])
+  // Reading joined 2026-12-19; NORTH_STAR section 3 already listed it as "Reading (when built)".
+  assert.deepEqual(byLabel['Side Quests'], ['Swift', 'War Room', 'Travel', 'Reading'])
 })
 
 test('every view is reachable from the nav exactly once', () => {

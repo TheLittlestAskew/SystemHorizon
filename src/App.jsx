@@ -18,6 +18,7 @@ import { buildFieldStatus } from './fieldStatus'
 import { AREA_ORDER } from './areas'
 import { activityFromRow, calendarSyncedActivity, captureAddedActivity, eventAddedActivity, projectAddedActivity, registryResyncedActivity, taskCreatedActivity, taskDeletedActivity, taskFlaggedActivity, taskLinkedActivity, taskStatusActivity } from './activityLog'
 import WarRoomView from './WarRoomView'
+import ReadingView from './ReadingView'
 import PulseView from './PulseView'
 import './App.css'
 
@@ -37,6 +38,8 @@ const navIcons = {
   Swift: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="7" cy="18" r="2.4" /><circle cx="17" cy="16" r="2.4" /><path d="M9.4 18V6l10-2v12" /></svg>,
   Travel: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 2L11 13" /><path d="M22 2l-7 20-4-9-9-4 20-7z" /></svg>,
   'War Room': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z" /></svg>,
+  // An open book, same thin-stroke vocabulary as the rest.
+  Reading: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 6c-2-1.4-5-2-8-2v14c3 0 6 .6 8 2 2-1.4 5-2 8-2V4c-3 0-6 .6-8 2z" /><line x1="12" y1="6" x2="12" y2="20" /></svg>,
 }
 
 // One nav button, shared by the pinned Calendar utility and every area group so
@@ -2226,6 +2229,7 @@ function App() {
           : activeView === 'Swift' ? <SwiftView watches={swiftWatch} collection={swiftCollection} events={swiftEvents} onAddCollectionItem={addSwiftCollectionItem} onUpdateCollectionStatus={updateSwiftCollectionStatus} onDeleteCollectionItem={deleteSwiftCollectionItem} onAddEvent={addSwiftEvent} onDeleteEvent={deleteSwiftEvent} />
           : activeView === 'Travel' ? <TravelView entries={travelWatch} onAdd={addTravelEntry} onDelete={deleteTravelEntry} />
           : activeView === 'War Room' ? <WarRoomView />
+          : activeView === 'Reading' ? <ReadingView />
           : <Horizon projects={projects} tasks={tasks} now={now} captures={captures} events={events} jobs={jobs} jobError={jobError} jobSignedIn={Boolean(jobSession)} repoHealth={repoHealth} repoHealthError={repoHealthError} onProjects={() => setActiveView('Projects')} onOpenProject={openProject} onSelectView={setActiveView} onChooseNow={chooseNow} onChooseCapacity={chooseCapacity} onUpdateTaskStatus={updateTaskStatus} onCaptureIntoTask={captureIntoTask} onDismissCapture={dismissCapture} />}
       </main>
     </div>

@@ -6,6 +6,35 @@
 
 ---
 
+## 2026-12-19 · high · no modifiers
+
+- **Task:** Build a 2027 reading goal board in System Horizon (asked for directly, not from Dead Reckoning).
+- **Branch:** `lithotripsy/reading-board` (pushed)
+- **Backup tag:** `lithotripsy-backup-20261219-0940`
+- **Commits:** `fc2b620`
+
+**What changed**
+
+A new Side Quests view, Reading. 35 prompts across Fantasy, Sci-fi, Horror,
+Mystery, Flashbacks and Wild cards, against a goal of 20 books. Tap a tile, name
+the book, set it to planned, reading or read. A 20-slot meter counts read books.
+The view loads and writes its own table, so `App.jsx` only gained an import, an
+icon and a route.
+
+**Queued for Taylor**
+
+1. Read the prompt list (`src/readingBoard.js`) and say what to swap.
+2. OK applying `20261219094500_create_horizon_reading.sql`. Until then the view
+   is read-only and shows the load error.
+3. OK merging to `main`.
+
+**Not done**
+
+- Not seen signed in. Screenshots came from a stub-data render in headless Chrome.
+- Dead Reckoning not updated: the vault is not reachable from claude.ai chat.
+
+---
+
 ## 2026-10-04 · high · no modifiers
 
 - **Task:** Fix the `sitl_vault` gap — the 404 flagged in the M12 Pulse session.

@@ -5,7 +5,7 @@
 
 ## ▶ DO NEXT
 
-> 🆕 **2026-12-19 09:40 (latest): a 2027 READING BOARD is built on branch `lithotripsy/reading-board` (`fc2b620`), NOT merged and NOT live.** New Side Quests view, Reading: 35 prompts (Fantasy, Sci-fi, Horror, Mystery, Flashbacks, Wild cards) against a goal of 20 books, one book per prompt, planned / reading / read. 443 tests, lint 0, build 0. 🛑 **The table does not exist yet:** `supabase/migrations/20261219094500_create_horizon_reading.sql` is written but NOT applied, because the run was under `/lithotripsy high`. Until it is applied the view shows the prompts read-only with the load error and no count. ⚠️ **Rendered against stub data only** (headless Chrome, 1440 and 420 wide); never seen signed in against the real database. ▶ **Three OKs from Taylor: (1) the prompt list in `src/readingBoard.js`, (2) apply the migration to the project the app points at, (3) merge to `main`.** The 10-13 note below is now history.
+> 🆕 **2026-12-19 09:50 (latest): the 2027 READING BOARD is MERGED to `main` (`6e4de97`, fast-forward of `lithotripsy/reading-board`) on Taylor's "go", and its table is LIVE.** New Side Quests view, Reading: 35 prompts (Fantasy, Sci-fi, Horror, Mystery, Flashbacks, Wild cards) against a goal of 20 books, one book per prompt, planned / reading / read. Migration `20261219144228_create_horizon_reading` applied and in `list_migrations`; constraints proven by rejection in a rolled-back probe (23514 x3, 23505), RLS on, anon grants none, 0 rows. 443 tests, lint 0, build 0. ⚠️ **Never seen signed in:** the view was rendered against stub data only (headless Chrome, 1440 and 420 wide). ▶ **Taylor opens Reading on the live site and files one book; that is the first real round trip.** `horizon_reading` is a 15th table for the pending move to `rectrix_caedere`. The 10-13 note below is now history.
 >
 > 🆕 **2026-10-13 05:10 (latest): War Room THIS WEEK is MERGED to `main` and pushed (`7217af6`, fast-forward of `war-room-season`), on Taylor's "looks good".** 419 tests, build 0 on `main` before the push. The Fantasy-Football feed update is live too: `standings[].form` returns real results (e.g. `WWWWL`), `leaders` is an empty list because week 6 has not kicked off. ⚠️ **The public site was NOT eyeballed from here** (Cloudflare Access blocks the automation browser), so the deploy itself is inferred from the push. ▶ **Nothing pending in this repo.** Optional polish: hide the draft-era "On the clock" strip on the This Week tab. Still open elsewhere: ESPN cookie rotation (see Fantasy-Football HANDOFF), Flaim `/mcp` sign-in in Claude Code. The 10-12 note below is now history.
 >
@@ -150,12 +150,12 @@ Standing repo notes:
 ## Log
 <!-- newest first · one entry per logical task/session · timestamp · source · changed · commit · next -->
 
-### 2026-12-19 09:40 ET · Claude desktop
-- **Changed:** New Side Quests view, Reading: a 2027 reading board. `src/readingBoard.js` (35 prompts, validation, mappers, progress), `src/ReadingView.jsx` + `src/Reading.css` (self-contained, loads its own table), nav entry + icon + route. Migration file for `horizon_reading` written, NOT applied. 24 new tests (443 total), lint 0, build 0. Branch `lithotripsy/reading-board`, backup tag `lithotripsy-backup-20261219-0940`.
-- **Commit:** `fc2b620`
-- **Next:** Taylor reviews the prompts, then OKs applying the migration and merging the branch.
-- **Watch out:** The view was rendered against stub data only, never signed in. The migration filename timestamp is hand-written; rename it to the version `list_migrations` reports when it is applied. Prompt ids are stored in rows, so reword labels freely but never rename an id once a book is filed under it.
-- **Went wrong:** A formatter hook rewrote the new files to double quotes and semicolons on save; normalized back to repo style with a one-off Prettier pass. First commit message miscounted the new tests (25, actually 24); amended before pushing.
+### 2026-12-19 09:50 ET · Claude desktop
+- **Changed:** New Side Quests view, Reading: a 2027 reading board. `src/readingBoard.js` (35 prompts, validation, mappers, progress), `src/ReadingView.jsx` + `src/Reading.css` (self-contained, loads its own table), nav entry + icon + route. Migration `20261219144228_create_horizon_reading` applied live and merged to `main` on Taylor's "go". 24 new tests (443 total), lint 0, build 0. Built under `/lithotripsy high` on `lithotripsy/reading-board`.
+- **Commit:** `6e4de97` (feature `fc2b620`)
+- **Next:** Taylor opens Reading on the live site and files her first book.
+- **Watch out:** The view was rendered against stub data only, never signed in. Prompt ids are stored in rows, so reword labels freely but never rename an id once a book is filed under it. `horizon_reading` must move with the other horizon tables when the app is repointed at `rectrix_caedere`.
+- **Went wrong:** A formatter hook rewrote the new files to double quotes and semicolons on save; normalized back to repo style with a one-off Prettier pass. First commit message miscounted the new tests (25, actually 24); amended before pushing. The backup tag failed to push (remote hung up); it marks the same commit `main` was on, `94e2e01`.
 
 ### 2026-10-13 05:10 ET · Claude Code
 - **Changed:** Merged `war-room-season` into `main` (fast-forward) and pushed, on Taylor's explicit OK. No code change beyond the merge.

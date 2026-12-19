@@ -11,7 +11,8 @@
 - **Task:** Build a 2027 reading goal board in System Horizon (asked for directly, not from Dead Reckoning).
 - **Branch:** `lithotripsy/reading-board` (pushed)
 - **Backup tag:** `lithotripsy-backup-20261219-0940`
-- **Commits:** `fc2b620`
+- **Commits:** `fc2b620`, `6e4de97`
+- **Outcome:** all three queued items approved by Taylor the same morning ("go"). Migration applied live as `20261219144228`, branch fast-forwarded into `main`.
 
 **What changed**
 
